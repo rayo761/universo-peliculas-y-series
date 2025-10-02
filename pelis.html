@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universo de Películas y Series - Blog Personal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+        body {
+            box-sizing: border-box;
+        }
+        .font-heading { font-family: 'Playfair Display', serif; }
+        .font-body { font-family: 'Inter', sans-serif; }
+        .accent-color { color: #dc2626; }
+        .accent-bg { background-color: #dc2626; }
+        .accent-border { border-color: #dc2626; }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-2px); box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1); }
+        .star-rating { color: #fbbf24; }
+    </style>
+</head>
+<body class="font-body bg-gray-50 text-gray-800">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b border-gray-200">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-12 h-12 accent-bg rounded-lg flex items-center justify-center">
+                    <span class="text-white text-xl font-bold">🎬</span>
+                </div>
+                <div>
+                    <h1 class="font-heading text-2xl font-bold text-gray-900">Universo de Películas y Series</h1>
+                    <p class="text-sm text-gray-600">Blog Personal de Entretenimiento</p>
+                </div>
+            </div>
+            <button class="md:hidden p-2 rounded-md text-gray-600 hover:bg-gray-100">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-white border-b border-gray-200 sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex space-x-8 overflow-x-auto">
+                <button onclick="showSection('inicio')" class="nav-link py-4 px-2 border-b-2 border-red-600 accent-color font-medium whitespace-nowrap">
+                    Inicio
+                </button>
+                <button onclick="showSection('peliculas')" class="nav-link py-4 px-2 border-b-2 border-transparent text-gray-600 hover:text-gray-900 font-medium whitespace-nowrap">
+                    Reseñas Películas
+                </button>
+                <button onclick="showSection('series')" class="nav-link py-4 px-2 border-b-2 border-transparent text-gray-600 hover:text-gray-900 font-medium whitespace-nowrap">
+                    Reseñas Series
+                </button>
+                <button onclick="showSection('recomendaciones')" class="nav-link py-4 px-2 border-b-2 border-transparent text-gray-600 hover:text-gray-900 font-medium whitespace-nowrap">
+                    Recomendaciones
+                </button>
+                <button onclick="showSection('contacto')" class="nav-link py-4 px-2 border-b-2 border-transparent text-gray-600 hover:text-gray-900 font-medium whitespace-nowrap">
+                    Contacto
+                </button>
+                <button onclick="showSection('acerca')" class="nav-link py-4 px-2 border-b-2 border-transparent text-gray-600 hover:text-gray-900 font-medium whitespace-nowrap">
+                    Acerca de
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-4 py-8 min-h-screen">
+        
+        <!-- Inicio Section -->
+        <section id="inicio" class="section-content">
+            <div class="text-center mb-12">
+                <h2 class="font-heading text-4xl font-bold text-gray-900 mb-4">
+                    Bienvenido al Universo de Películas y Series
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Descubre reseñas honestas, recomendaciones personalizadas y análisis profundos 
+                    del fascinante mundo del cine y las series de televisión.
+                </p>
+            </div>
+
+            <!-- Últimas Reseñas -->
+            <div class="mb-12">
+                <h3 class="font-heading text-2xl font-semibold text-gray-900 mb-6">Últimas Reseñas</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden card-hover">
+                        <div class="h-48 bg-gradient-to-r from-purple-600 to-blue-600 flex items-center justify-center">
+                            <span class="text-4xl">🎭</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="bg-red-100 text-red-800 text-xs px-2 py-1 rounded-full font-medium">Película</span>
+                                <div class="star-rating text-lg">★★★★★</div>
+                            </div>
+                            <h4 class="font-heading text-lg font-semibold text-gray-900 mb-2">Oppenheimer</h4>
+                            <p class="text-gray-600 text-sm mb-4">
+                                Una obra maestra cinematográfica que explora la complejidad moral de uno de los momentos más decisivos de la historia moderna.
+                            </p>
+                            <div class="text-xs text-gray-500">
+                                Publicado el 15 Marzo 2024
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden card-hover">
+                        <div class="h-48 bg-gradient-to-r from-green-600 to-teal-600 flex items-center justify-center">
+                            <span class="text-4xl">📺</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full font-medium">Serie</span>
+                                <div class="star-rating text-lg">★★★★☆</div>
+                            </div>
+                            <h4 class="font-heading text-lg font-semibold text-gray-900 mb-2">The Bear - Temporada 3</h4>
+                            <p class="text-gray-600 text-sm mb-4">
+                                La tercera temporada mantiene la intensidad emocional y el realismo que han convertido a esta serie en un fenómeno.
+                            </p>
+                            <div class="text-xs text-gray-500">
+                                Publicado el 12 Marzo 2024
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden card-hover">
+                        <div class="h-48 bg-gradient-to-r from-red-600 to-pink-600 flex items-center justify-center">
+                            <span class="text-4xl">🌟</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="bg-red-100 text-red-800 text-xs px-2 py-1 rounded-full font-medium">Película</span>
+                                <div class="star-rating text-lg">★★★★☆</div>
+                            </div>
+                            <h4 class="font-heading text-lg font-semibold text-gray-900 mb-2">Barbie</h4>
+                            <p class="text-gray-600 text-sm mb-4">
+                                Greta Gerwig transforma un juguete icónico en una reflexión inteligente sobre la feminidad y la sociedad moderna.
+                            </p>
+                            <div class="text-xs text-gray-500">
+                                Publicado el 10 Marzo 2024
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reseñas Películas Section -->
+        <section id="peliculas" class="section-content hidden">
+            <h2 class="font-heading text-3xl font-bold text-gray-900 mb-8">Reseñas de Películas</h2>
+            
+            <div class="space-y-6">
+                <!-- Película 1 -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200">
+                    <div class="p-6 border-b border-gray-200">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <span class="text-3xl mr-4">🎭</span>
+                                <div>
+                                    <h3 class="font-heading text-xl font-semibold text-gray-900">Oppenheimer</h3>
+                                    <p class="text-gray-600">Dirigida por Christopher Nolan • 2023</p>
+                                    <div class="flex items-center mt-2">
+                                        <div class="star-rating text-lg mr-2">★★★★★</div>
+                                        <span class="text-sm text-gray-600">9.2/10</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <button onclick="toggleReview('pelicula1')" class="accent-bg text-white px-4 py-2 rounded-md hover:bg-red-700 transition-colors">
+                                Ver reseña completa
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="pelicula1" class="review-details hidden p-6 bg-gray-50">
+                        <div class="space-y-6">
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-3">Sinopsis</h4>
+                                <p class="text-gray-700">
+                                    La historia del físico teórico J. Robert Oppenheimer y su papel en el desarrollo de la bomba atómica durante la Segunda Guerra Mundial. Una exploración profunda de la responsabilidad científica y las consecuencias morales de la innovación.
+                                </p>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-3">Mi Opinión Personal</h4>
+                                <p class="text-gray-700 mb-4">
+                                    Christopher Nolan nos entrega una de sus obras más maduras y reflexivas. La película no solo es un espectáculo visual impresionante, sino también una meditación profunda sobre el peso de la responsabilidad científica. Cillian Murphy ofrece una actuación magistral que captura la complejidad interna de Oppenheimer.
+                                </p>
+                                <p class="text-gray-700">
+                                    La narrativa no lineal característica de Nolan funciona perfectamente aquí, creando tensión y revelando gradualmente las capas de esta historia fascinante. Es cine de autor en su máxima expresión.
+                                </p>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <div class="bg-white rounded-lg p-4">
+                                    <h5 class="font-medium text-gray-900 mb-2">Actuación</h5>
+                                    <div class="star-rating">★★★★★</div>
+                                </div>
+                                <div class="bg-white rounded-lg p-4">
+                                    <h5 class="font-medium text-gray-900 mb-2">Dirección</h5>
+                                    <div class="star-rating">★★★★★</div>
+                                </div>
+                                <div class="bg-white rounded-lg p-4">
+                                    <h5 class="font-medium text-gray-900 mb-2">Guión</h5>
+                                    <div class="star-rating">★★★★☆</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Película 2 -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200">
+                    <div class="p-6 border-b border-gray-200">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <span class="text-3xl mr-4">🚀</span>
+                                <div>
+                                    <h3 class="font-heading text-xl font-semibold text-gray-900">Dune: Parte Dos</h3>
+                                    <p class="text-gray-600">Dirigida por Denis Villeneuve • 2024</p>
+                                    <div class="flex items-center mt-2">
+                                        <div class="star-rating text-lg mr-2">★★★★☆</div>
+                                        <span class="text-sm text-gray-600">8.7/10</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <button onclick="toggleReview('pelicula2')" class="accent-bg text-white px-4 py-2 rounded-md hover:bg-red-700 transition-colors">
+                                Ver reseña completa
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="pelicula2" class="review-details hidden p-6 bg-gray-50">
+                        <div class="space-y-6">
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-3">Sinopsis</h4>
+                                <p class="text-gray-700">
+                                    Paul Atreides se une a los Fremen en su guerra contra los Harkonnen. Mientras lucha por evitar el futuro terrible que ha visto en sus visiones, debe elegir entre el amor de su vida y el destino del universo conocido.
+                                </p>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-3">Mi Opinión Personal</h4>
+                                <p class="text-gray-700">
+                                    Villeneuve continúa su adaptación magistral con una secuela que supera a su predecesora en espectáculo y desarrollo emocional. La película logra equilibrar perfectamente la épica espacial con momentos íntimos y personales.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Película 3 -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200">
+                    <div class="p-6 border-b border-gray-200">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <span class="text-3xl mr-4">💖</span>
+                                <div>
+                                    <h3 class="font-heading text-xl font-semibold text-gray-900">Barbie</h3>
+                                    <p class="text-gray-600">Dirigida por Greta Gerwig • 2023</p>
+                                    <div class="flex items-center mt-2">
+                                        <div class="star-rating text-lg mr-2">★★★★☆</div>
+                                        <span class="text-sm text-gray-600">8.3/10</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <button onclick="toggleReview('pelicula3')" class="accent-bg text-white px-4 py-2 rounded-md hover:bg-red-700 transition-colors">
+                                Ver reseña completa
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="pelicula3" class="review-details hidden p-6 bg-gray-50">
+                        <div class="space-y-6">
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-3">Sinopsis</h4>
+                                <p class="text-gray-700">
+                                    Barbie vive en Barbieland donde todo es perfecto y rosa. Pero cuando comienza a tener pensamientos sobre la muerte, debe viajar al mundo real para encontrar respuestas, acompañada por Ken.
+                                </p>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-3">Mi Opinión Personal</h4>
+                                <p class="text-gray-700">
+                                    Greta Gerwig logra algo extraordinario: transformar una película sobre un juguete en una reflexión inteligente y divertida sobre la feminidad, las expectativas sociales y la búsqueda de la identidad. Es colorida, divertida y sorprendentemente profunda.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reseñas Series Section -->
+        <section id="series" class="section-content hidden">
+            <h2 class="font-heading text-3xl font-bold text-gray-900 mb-8">Reseñas de Series</h2>
+            
+            <div class="space-y-6">
+                <!-- Serie 1 -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200">
+                    <div class="p-6 border-b border-gray-200">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <span class="text-3xl mr-4">🍳</span>
+                                <div>
+                                    <h3 class="font-heading text-xl font-semibold text-gray-900">The Bear - Temporada 3</h3>
+                                    <p class="text-gray-600">FX • 2024 • 10 episodios</p>
+                                    <div class="flex items-center mt-2">
+                                        <div class="star-rating text-lg mr-2">★★★★☆</div>
+                                        <span class="text-sm text-gray-600">8.8/10</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <button onclick="toggleReview('serie1')" class="accent-bg text-white px-4 py-2 rounded-md hover:bg-red-700 transition-colors">
+                                Ver reseña completa
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="serie1" class="review-details hidden p-6 bg-gray-50">
+                        <div class="space-y-6">
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-3">Sinopsis</h4>
+                                <p class="text-gray-700">
+                                    Carmen "Carmy" Berzatto continúa luchando por transformar el restaurante familiar en Chicago mientras lidia con el trauma, el estrés y las complicadas relaciones con su equipo de cocina.
+                                </p>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-3">Mi Opinión Personal</h4>
+                                <p class="text-gray-700">
+                                    La tercera temporada de The Bear mantiene la intensidad emocional que ha caracterizado a la serie, pero esta vez profundiza más en el desarrollo de los personajes secundarios. Jeremy Allen White continúa ofreciendo una actuación magistral que te hace sentir cada momento de estrés y ansiedad.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Serie 2 -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200">
+                    <div class="p-6 border-b border-gray-200">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <span class="text-3xl mr-4">🏰</span>
+                                <div>
+                                    <h3 class="font-heading text-xl font-semibold text-gray-900">House of the Dragon - Temporada 2</h3>
+                                    <p class="text-gray-600">HBO • 2024 • 8 episodios</p>
+                                    <div class="flex items-center mt-2">
+                                        <div class="star-rating text-lg mr-2">★★★☆☆</div>
+                                        <span class="text-sm text-gray-600">7.5/10</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <button onclick="toggleReview('serie2')" class="accent-bg text-white px-4 py-2 rounded-md hover:bg-red-700 transition-colors">
+                                Ver reseña completa
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="serie2" class="review-details hidden p-6 bg-gray-50">
+                        <div class="space-y-6">
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-3">Sinopsis</h4>
+                                <p class="text-gray-700">
+                                    La guerra civil Targaryen se intensifica mientras los "Verdes" y los "Negros" luchan por el Trono de Hierro. Dragones, traiciones y batallas épicas definen esta temporada llena de consecuencias devastadoras.
+                                </p>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-3">Mi Opinión Personal</h4>
+                                <p class="text-gray-700">
+                                    Aunque visualmente impresionante, esta temporada sufre de algunos problemas de ritmo. Los momentos épicos son realmente espectaculares, pero algunos episodios se sienten lentos. Aún así, es entretenimiento sólido para los fans del universo de Westeros.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recomendaciones Section -->
+        <section id="recomendaciones" class="section-content hidden">
+            <h2 class="font-heading text-3xl font-bold text-gray-900 mb-8">Recomendaciones</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <article class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                    <h3 class="font-heading text-xl font-semibold text-gray-900 mb-4">
+                        5 Series para Maratonear este Fin de Semana
+                    </h3>
+                    <p class="text-gray-600 mb-4">
+                        ¿Tienes un fin de semana libre y no sabes qué ver? Aquí tienes mis recomendaciones perfectas para una sesión de binge-watching.
+                    </p>
+                    <ul class="space-y-2 text-gray-700 mb-4">
+                        <li>• <strong>Wednesday</strong> - Perfecta para fans del humor negro</li>
+                        <li>• <strong>The White Lotus</strong> - Drama y misterio en el paraíso</li>
+                        <li>• <strong>Succession</strong> - El mejor drama familiar de la década</li>
+                        <li>• <strong>Ted Lasso</strong> - Comedia que te hará sentir bien</li>
+                        <li>• <strong>Squid Game</strong> - Thriller coreano adictivo</li>
+                    </ul>
+                    <div class="text-sm text-gray-500">
+                        Publicado el 8 Marzo 2024
+                    </div>
+                </article>
+
+                <article class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                    <h3 class="font-heading text-xl font-semibold text-gray-900 mb-4">
+                        Películas Infravaloradas del 2023
+                    </h3>
+                    <p class="text-gray-600 mb-4">
+                        Estas joyas cinematográficas no recibieron la atención que merecían, pero definitivamente valen la pena.
+                    </p>
+                    <ul class="space-y-2 text-gray-700 mb-4">
+                        <li>• <strong>Past Lives</strong> - Romance melancólico y hermoso</li>
+                        <li>• <strong>The Holdovers</strong> - Drama navideño conmovedor</li>
+                        <li>• <strong>May December</strong> - Thriller psicológico brillante</li>
+                        <li>• <strong>American Fiction</strong> - Sátira inteligente y divertida</li>
+                    </ul>
+                    <div class="text-sm text-gray-500">
+                        Publicado el 5 Marzo 2024
+                    </div>
+                </article>
+
+                <article class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                    <h3 class="font-heading text-xl font-semibold text-gray-900 mb-4">
+                        Lo Mejor del Cine de Terror en 2024
+                    </h3>
+                    <p class="text-gray-600 mb-4">
+                        El terror ha tenido un gran año. Estas son las películas que realmente me quitaron el sueño.
+                    </p>
+                    <ul class="space-y-2 text-gray-700 mb-4">
+                        <li>• <strong>Longlegs</strong> - Terror psicológico perturbador</li>
+                        <li>• <strong>In a Violent Nature</strong> - Slasher desde una perspectiva única</li>
+                        <li>• <strong>Late Night with the Devil</strong> - Horror retro brillante</li>
+                    </ul>
+                    <div class="text-sm text-gray-500">
+                        Publicado el 1 Marzo 2024
+                    </div>
+                </article>
+
+                <article class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                    <h3 class="font-heading text-xl font-semibold text-gray-900 mb-4">
+                        Documentales que Cambiarán tu Perspectiva
+                    </h3>
+                    <p class="text-gray-600 mb-4">
+                        Estos documentales no solo entretienen, sino que te harán reflexionar sobre el mundo que nos rodea.
+                    </p>
+                    <ul class="space-y-2 text-gray-700 mb-4">
+                        <li>• <strong>20 Days in Mariupol</strong> - Periodismo valiente en tiempos de guerra</li>
+                        <li>• <strong>American Symphony</strong> - Arte, amor y enfermedad</li>
+                        <li>• <strong>The Eternal Memory</strong> - Una historia de amor y Alzheimer</li>
+                    </ul>
+                    <div class="text-sm text-gray-500">
+                        Publicado el 25 Febrero 2024
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Contacto Section -->
+        <section id="contacto" class="section-content hidden">
+            <h2 class="font-heading text-3xl font-bold text-gray-900 mb-8">Contacto</h2>
+            
+            <div class="max-w-2xl mx-auto">
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-8">
+                    <p class="text-gray-600 mb-6 text-center">
+                        ¿Tienes alguna sugerencia, comentario o simplemente quieres charlar sobre películas y series? 
+                        ¡Me encantaría escucharte!
+                    </p>
+                    
+                    <form id="contactForm" class="space-y-6">
+                        <div>
+                            <label for="nombre" class="block text-sm font-medium text-gray-700 mb-2">Nombre</label>
+                            <input type="text" id="nombre" name="nombre" required 
+                                   class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none transition-colors">
+                        </div>
+                        
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Correo electrónico</label>
+                            <input type="email" id="email" name="email" required 
+                                   class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none transition-colors">
+                        </div>
+                        
+                        <div>
+                            <label for="mensaje" class="block text-sm font-medium text-gray-700 mb-2">Mensaje</label>
+                            <textarea id="mensaje" name="mensaje" rows="5" required 
+                                      class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none transition-colors resize-vertical"></textarea>
+                        </div>
+                        
+                        <button type="submit" 
+                                class="w-full accent-bg text-white py-3 rounded-md hover:bg-red-700 transition-colors font-medium">
+                            Enviar mensaje
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Acerca de Section -->
+        <section id="acerca" class="section-content hidden">
+            <h2 class="font-heading text-3xl font-bold text-gray-900 mb-8">Acerca de</h2>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-8">
+                    <div class="text-center mb-8">
+                        <div class="w-24 h-24 bg-gradient-to-r from-red-600 to-pink-600 rounded-full mx-auto mb-4 flex items-center justify-center">
+                            <span class="text-3xl">🎬</span>
+                        </div>
+                        <h3 class="font-heading text-2xl font-semibold text-gray-900 mb-4">¡Hola! Soy un Amante del Cine y las Series</h3>
+                    </div>
+                    
+                    <div class="prose max-w-none text-gray-700 space-y-6">
+                        <p class="text-lg">
+                            Bienvenido a mi universo personal de películas y series. Soy un apasionado del séptimo arte 
+                            y del mundo del streaming, y he creado este espacio para compartir mis reseñas honestas 
+                            y recomendaciones personales.
+                        </p>
+                        
+                        <p>
+                            Mi objetivo es ayudarte a descubrir contenido que realmente valga la pena tu tiempo. 
+                            En un mundo saturado de opciones, creo que todos necesitamos una guía confiable para 
+                            navegar por la inmensa cantidad de películas y series disponibles.
+                        </p>
+                        
+                        <p>
+                            Aquí encontrarás reseñas sin spoilers, análisis profundos cuando sea necesario, 
+                            y sobre todo, opiniones honestas basadas en años de experiencia viendo y analizando 
+                            contenido audiovisual.
+                        </p>
+                        
+                        <div class="bg-gray-50 rounded-lg p-6 mt-8">
+                            <h4 class="font-heading text-lg font-semibold text-gray-900 mb-4">Mi Filosofía</h4>
+                            <ul class="space-y-2">
+                                <li>• <strong>Honestidad:</strong> Siempre doy mi opinión real, sin influencias externas</li>
+                                <li>• <strong>Diversidad:</strong> Cubro todos los géneros y formatos</li>
+                                <li>• <strong>Accesibilidad:</strong> Escribo para todos, no solo para críticos</li>
+                                <li>• <strong>Pasión:</strong> Solo reseño lo que realmente me emociona o me hace reflexionar</li>
+                            </ul>
+                        </div>
+                        
+                        <p class="text-center italic">
+                            "El cine y las series tienen el poder de transportarnos, hacernos reflexionar y conectarnos 
+                            con historias que trascienden fronteras. Mi misión es ayudarte a encontrar esas experiencias 
+                            que realmente valen la pena."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 mt-16">
+        <div class="max-w-6xl mx-auto px-4 py-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-8 h-8 accent-bg rounded-lg flex items-center justify-center">
+                            <span class="text-white text-sm font-bold">🎬</span>
+                        </div>
+                        <span class="font-heading font-semibold text-gray-900">Universo de Películas y Series</span>
+                    </div>
+                    <p class="text-gray-600 text-sm">
+                        Tu fuente confiable de reseñas honestas y recomendaciones personales del mundo del entretenimiento.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold text-gray-900 mb-4">Secciones</h4>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li><a href="#" class="hover:text-red-600 transition-colors">Reseñas de Películas</a></li>
+                        <li><a href="#" class="hover:text-red-600 transition-colors">Reseñas de Series</a></li>
+                        <li><a href="#" class="hover:text-red-600 transition-colors">Recomendaciones</a></li>
+                        <li><a href="#" class="hover:text-red-600 transition-colors">Contacto</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold text-gray-900 mb-4">Sígueme en Redes Sociales</h4>
+                    <div class="flex space-x-3">
+                        <a href="#" class="w-10 h-10 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-white hover:scale-105 transition-transform">
+                            <span class="text-sm">📷</span>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-black rounded-full flex items-center justify-center text-white hover:scale-105 transition-transform">
+                            <span class="text-sm">𝕏</span>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-red-600 rounded-full flex items-center justify-center text-white hover:scale-105 transition-transform">
+                            <span class="text-sm">📺</span>
+                        </a>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-3">
+                        Instagram • Twitter/X • YouTube
+                    </p>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-200 mt-8 pt-8 text-center">
+                <p class="text-sm text-gray-600">
+                    © 2024 Universo de Películas y Series. Todos los derechos reservados.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation functionality
+        function showSection(sectionName) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section-content');
+            sections.forEach(section => section.classList.add('hidden'));
+            
+            // Show selected section
+            document.getElementById(sectionName).classList.remove('hidden');
+            
+            // Update navigation active state
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.classList.remove('border-red-600', 'accent-color');
+                link.classList.add('border-transparent', 'text-gray-600');
+            });
+            
+            event.target.classList.remove('border-transparent', 'text-gray-600');
+            event.target.classList.add('border-red-600', 'accent-color');
+        }
+
+        // Review details toggle
+        function toggleReview(reviewId) {
+            const details = document.getElementById(reviewId);
+            details.classList.toggle('hidden');
+        }
+
+        // Contact form handling
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const nombre = document.getElementById('nombre').value;
+            const email = document.getElementById('email').value;
+            const mensaje = document.getElementById('mensaje').value;
+            
+            if (nombre && email && mensaje) {
+                alert('¡Mensaje enviado correctamente! Te responderé pronto.');
+                this.reset();
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9881f14017f6f08d',t:'MTc1OTM4NDQzNy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
